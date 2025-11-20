@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .menu-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .menu-card {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 700px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .menu-card img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+
+    .menu-info {
+      padding: 15px 20px;
+      flex: 1;
+    }
+
+    .menu-info h3 {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .menu-info p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .price-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #27ae60;
+      font-size: 16px;
+    }
+
+    .rating {
+      background: #ffd700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .add-btn {
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #e65c00;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍴 Our Menu</h1>
+
+  <div class="menu-container">
+    <div class="menu-card">
+      <img src="https://source.unsplash.com/400x300/?pizza" alt="Pizza">
+      <div class="menu-info">
+        <h3>Cheese Pizza</h3>
+        <div class="price-rating">
+          <span class="price">₹299</span>
+          <span class="rating">⭐ 4.5</span>
+        </div>
+        <p>Delicious cheesy pizza with fresh toppings and crispy crust.</p>
+        <button class="add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://source.unsplash.com/400x300/?burger" alt="Burger">
+      <div class="menu-info">
+        <h3>Classic Burger</h3>
+        <div class="price-rating">
+          <span class="price">₹199</span>
+          <span class="rating">⭐ 4.2</span>
+        </div>
+        <p>Juicy grilled burger with lettuce, cheese, and signature sauce.</p>
+        <button class="add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://source.unsplash.com/400x300/?pasta" alt="Pasta">
+      <div class="menu-info">
+        <h3>White Sauce Pasta</h3>
+        <div class="price-rating">
+          <span class="price">₹249</span>
+          <span class="rating">⭐ 4.6</span>
+        </div>
+        <p>Rich creamy pasta tossed with herbs, cheese, and vegetables.</p>
+        <button class="add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://source.unsplash.com/400x300/?biryani" alt="Biryani">
+      <div class="menu-info">
+        <h3>Chicken Biryani</h3>
+        <div class="price-rating">
+          <span class="price">₹349</span>
+          <span class="rating">⭐ 4.8</span>
+        </div>
+        <p>Spicy and aromatic biryani served with raita and salad.</p>
+        <button class="add-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://source.unsplash.com/400x300/?salad" alt="Salad">
+      <div class="menu-info">
+        <h3>Fresh Veg Salad</h3>
+        <div class="price-rating">
+          <span class="price">₹149</span>
+          <span class="rating">⭐ 4.3</span>
+        </div>
+        <p>Healthy and colorful salad with a tangy dressing.</p>
+        <button class="add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
