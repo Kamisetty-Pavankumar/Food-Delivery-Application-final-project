@@ -201,7 +201,7 @@ footer {
 			</span> <a href="logout" style="margin-left: 15px;">Logout</a>
 			<% } else { %>
 			<!--  If user is NOT logged in -->
-			<a href="login.html">Login</a> <a href="signup.html">Sign Up</a>
+			<a href="login.jsp">Login</a> <a href="signup.html">Sign Up</a>
 			<% } %>
 		</nav>
 	</header>

@@ -44,8 +44,14 @@ public class LoginServlet extends HttpServlet {
 	            response.sendRedirect("home"); // or home page
 	        } else {
 	            // ❌ Login failed
+	        	// ❌ Login failed
 	            System.out.println("❌ Invalid credentials for: " + emailOrUsername);
-	            response.sendRedirect("login.html?error=1");
+
+	            // Send error message to JSP
+	            request.setAttribute("loginError", "Invalid email or password!");
+
+	            // Forward back to login.jsp (not redirect)
+	            request.getRequestDispatcher("login.jsp").forward(request, response);
 	        }
 	    }
 	

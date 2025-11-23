@@ -1,55 +1,61 @@
 package com.tap;
 
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+
+import com.tap.DAO.RestaurantDAO;
+import com.tap.DAOimpl.RestaurantDAOImpl;
+import com.tap.model.Restaurant;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/restaurantLogin")
 public class RestaurantLoginServlet extends HttpServlet {
 
+    private RestaurantDAO restaurantDAO;
+
+    @Override
+    public void init() throws ServletException {
+        restaurantDAO = new RestaurantDAOImpl();
+    }
+
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int restaurantId = Integer.parseInt(request.getParameter("restaurantId"));
+        String restaurantId = request.getParameter("restaurantId");
         int adminUserId = Integer.parseInt(request.getParameter("adminUserId"));
 
-        Connection con = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+        // Fetch restaurant by ID
+        Restaurant restaurant = restaurantDAO.getRestaurantById(restaurantId);
 
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/foodiezone", "root", "yourpassword");
+        if (restaurant != null && restaurant.getAdminUserId() == adminUserId) {
 
-            String query = "SELECT * FROM restaurant WHERE restaurantId = ? AND adminUserId = ?";
-            ps = con.prepareStatement(query);
+            HttpSession session = request.getSession();
 
-            ps.setInt(1, restaurantId);
-            ps.setInt(2, adminUserId);
+            // ⭐ Store all required session details
+            session.setAttribute("restaurantId", restaurant.getRestaurantId());
+            session.setAttribute("restaurantName", restaurant.getName());  // NAME FIXED
+            session.setAttribute("adminUserId", restaurant.getAdminUserId()); // ADMIN ID FIXED
 
-            rs = ps.executeQuery();
+            // Debug log (helps you verify)
+            System.out.println("Login OK => ID=" + restaurant.getRestaurantId() +
+                               ", Name=" + restaurant.getName() +
+                               ", AdminUserId=" + restaurant.getAdminUserId());
 
-            if (rs.next()) {
-                // SUCCESS — redirect to restaurant dashboard
-                response.sendRedirect("restaurantDashboard.jsp");
-            } else {
-                // INVALID — show error
-                request.setAttribute("error", "Invalid Restaurant ID or Admin User ID");
-                request.getRequestDispatcher("login.jsp").forward(request, response);
-            }
+            // Redirect to dashboard
+            response.sendRedirect("restaurantview.jsp");
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } else {
+
+            System.out.println("Restaurant login failed!");
+
+            request.setAttribute("restaurantError", "Invalid Restaurant ID or Admin User ID!");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
         }
     }
 }
-

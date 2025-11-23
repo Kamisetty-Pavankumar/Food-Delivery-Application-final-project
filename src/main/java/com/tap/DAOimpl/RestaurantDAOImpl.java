@@ -70,5 +70,42 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 		return list;
 	}
 	
+	
+	
+
+	@Override
+	public Restaurant getRestaurantById(String restaurantId) {
+	    Restaurant restaurant = null;
+
+	    try {
+	        Connection con = DBConnection.getConnection();
+	        PreparedStatement stmt = con.prepareStatement(
+	            "SELECT * FROM restaurant WHERE restaurantId = ?"
+	        );
+	        
+	        stmt.setInt(1, Integer.parseInt(restaurantId)); // restaurantId is INT
+
+	        ResultSet rs = stmt.executeQuery();
+
+	        if (rs.next()) {
+	            restaurant = new Restaurant(
+	                rs.getInt("restaurantId"),
+	                rs.getString("name"),
+	                rs.getString("address"),
+	                rs.getDouble("rating"),
+	                rs.getString("cusineType"),
+	                rs.getBoolean("isActive"),
+	                rs.getString("eta"),
+	                rs.getInt("adminUserId"),
+	                rs.getString("imagepath")
+	            );
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    return restaurant;
+	}
+	
 
 }
